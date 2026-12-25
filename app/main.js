@@ -1480,12 +1480,17 @@ function pointerArea() {
   if (compositor) return null;
   const p = screen.getCursorScreenPoint(),
     b = primary().bounds;
-  // An arrow pointer extends right and down from its tip. Allow large sizes.
+  // Tight mask around the arrow pointer so we don't hide the clicked text box
+  // or focus ring on scaled laptop displays (e.g. 125% / 1536x864).
+  const sf = screen.getDisplayNearestPoint(p).scaleFactor || 1;
+  const pad = Math.round(4 * sf);
+  const w = Math.round(22 * sf);
+  const h = Math.round(28 * sf);
   return {
-    left: ((p.x - 8 - b.x) * 1000) / b.width,
-    top: ((p.y - 8 - b.y) * 1000) / b.height,
-    right: ((p.x + 44 - b.x) * 1000) / b.width,
-    bottom: ((p.y + 60 - b.y) * 1000) / b.height,
+    left: ((p.x - pad - b.x) * 1000) / b.width,
+    top: ((p.y - pad - b.y) * 1000) / b.height,
+    right: ((p.x + w - b.x) * 1000) / b.width,
+    bottom: ((p.y + h - b.y) * 1000) / b.height,
   };
 }
 // A declaration, because the guard is created before this line runs.
