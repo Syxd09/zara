@@ -1752,14 +1752,31 @@ function gmailVoiceRequest(text) {
   return /^(chrome|msedge|brave)(\.exe)?$/i.test(app?.id) &&
     /\bGmail\b/i.test(app.title);
 }
+function samePointer(a, b) {
+  if (!a || !b) return false;
+  if (a.x === b.x && a.y === b.y) return true;
+  if (process.platform !== "win32") return false;
+  const pa = screen.dipToScreenPoint(a);
+  const pb = screen.dipToScreenPoint(b);
+  return pa.x === pb.x && pa.y === pb.y;
+}
 function spokenDesktop(text) {
   if (gmailVoiceRequest(text)) return { kind: "send_draft", window: guard.activeWindow() };
+  const rename = require("./file-ops").parseRenameCommand(text, process.platform);
+  if (rename) return rename;
   const direct = desktopRequest(text);
   if (direct) return direct;
   const step = shortcuts.peek(text, config.language);
   if (step?.action === "scroll") return { kind: "scroll", dy: step.dy };
 }
 async function performDesktop(task) {
+  if (task?.kind === "rename") {
+    const { executeRename } = require("./file-ops");
+    const summary = executeRename(task);
+    rememberAction(summary);
+    if (task.openAfter) shell.openPath(task.dir).catch(() => {});
+    return summary;
+  }
   const token = epoch;
   if (task.kind === "send_draft") {
     const request = asked;
@@ -2942,7 +2959,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
               windows ? screen.dipToScreenPoint(last) : undefined,
             );
             const at = await ensure();
-            if (at.x !== last.x || at.y !== last.y)
+            if (!samePointer(at, last))
               throw Error("Paused · You took control");
             if (!planProgress?.running && token === epoch)
               choice.remember(before.target, at);
@@ -2977,8 +2994,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           const current = await check();
           if (
             driver.pressing?.() ||
-            current.x !== start.x ||
-            current.y !== start.y
+            !samePointer(current, start)
           )
             throw Error("Paused · You took control");
           home = start;
@@ -3055,20 +3071,8 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           await delay(35);
           observed = await check();
         }
-        if (home) {
-          const sameSpot =
-            observed.x === last.x && observed.y === last.y;
-          const samePhysical =
-            sameSpot ||
-            (process.platform === "win32" &&
-              (() => {
-                const a = screen.dipToScreenPoint(observed);
-                const b = screen.dipToScreenPoint(last);
-                return a.x === b.x && a.y === b.y;
-              })());
-          if (driver.pressing?.() || !samePhysical)
-            throw Error("Paused · You took control");
-        }
+        if (home && (driver.pressing?.() || !samePointer(observed, last)))
+          throw Error("Paused · You took control");
         if (process.platform === "win32")
           alignWindowsPointer(last, observed, screen, driver.move, mode);
       }
@@ -3080,7 +3084,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
               : undefined;
           await guard.recheck(before, s, clickPoint);
           const current = await check();
-          if (home && (current.x !== last.x || current.y !== last.y))
+          if (home && (!samePointer(current, last)))
             throw Error("Paused · You took control");
           if (process.platform === "win32")
             alignWindowsPointer(last, current, screen, driver.move, mode);
