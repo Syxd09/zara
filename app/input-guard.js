@@ -153,7 +153,8 @@ async function waitForWindow(active, expected, check, delay) {
 async function typeWindowsText(text, driver, check, delay, target) {
   for (const character of text) {
     await check();
-    if (!target || driver.active() !== target)
+    const current = await waitForWindow(driver.active, target, check, delay);
+    if (!target || current !== target)
       throw Object.assign(Error("Paused · The target changed. Ask again."), {
         changed: true,
       });
