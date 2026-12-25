@@ -2176,8 +2176,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         signal.aborted ||
         driver.pressing?.() ||
         driver.typing() ||
-        point.x !== last.x ||
-        point.y !== last.y
+        !samePointer(point, last)
       )
         return;
       if (wheelTarget && wheelMoved(wheelPoint(point))) return;
