@@ -91,9 +91,9 @@ function parseRenameCommand(input, platform = process.platform) {
     text,
   );
 
-  // English patterns
+  // English patterns (match the last rename/change clause when phrased twice)
   const en =
-    /(?:rename|change)(?:\s+(?:a|an|the))?(?:\s+folder|\s+file|\s+item)?(?:\s+name)?(?:\s+(?:called|named))?\s+["']?([^\s"'][^"']*?)["']?\s+(?:to|as|into)\s+["']?([^\s"'][^"']*?)["']?[.!?।]?$/i.exec(
+    /.*\b(?:rename|change)(?:\s+(?:a|an|the))?(?:\s+folder|\s+file|\s+item)?(?:\s+name)?(?:\s+(?:called|named))?\s+["']?([^\s"'][^"']*?)["']?\s+(?:to|as|into)\s+["']?([^\s"'][^"']*?)["']?[.!?।]?$/i.exec(
       text,
     );
   // Hinglish patterns: "vervix folder ka naam vervix.com kar do"
@@ -104,8 +104,15 @@ function parseRenameCommand(input, platform = process.platform) {
   const m = en || hi;
   if (!m) return null;
 
-  const oldName = cleanName(m[1]).replace(/^(?:folder|file|item)\s+/i, "");
+  let oldName = cleanName(m[1]).replace(/^(?:folder|file|item)\s+/i, "");
   const newName = cleanName(m[2]);
+  if (/^(?:it|this|that|the\s+folder|the\s+file)$/i.test(oldName)) {
+    const ref =
+      /(?:folder|file|item)(?:\s+name)?(?:\s+(?:which\s+is|that\s+is|is))?(?:\s+(?:called|named|as))?\s+["']?([^\s"'.,!?]+)["']?/i.exec(
+        text,
+      );
+    if (ref) oldName = cleanName(ref[1]);
+  }
   if (
     !validItemName(oldName) ||
     !validItemName(newName) ||
