@@ -93,7 +93,7 @@ class Setup {
       fullscreenable: false,
       hasShadow: mac,
       show: false,
-      title: "Opensky",
+      title: "Zara",
       webPreferences: {
         preload: path.join(__dirname, "setup-preload.js"),
         sandbox: true,

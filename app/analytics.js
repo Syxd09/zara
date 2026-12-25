@@ -51,7 +51,7 @@ function allowed(url) {
 // The tag's entire document is static. No preload, app DOM, filesystem or user text.
 function page() {
   return new Response(
-    '<!doctype html><title>Jiwa Desktop</title><script async src="' +
+    '<!doctype html><title>Zara Desktop</title><script async src="' +
       tag +
       '"></script>',
     {

@@ -168,7 +168,7 @@ const hindiDelete = new RegExp(
 const emptyTrash = /^(?:empty (?:the )?(?:trash|bin|recycle bin)|(?:trash|bin) khali (?:kar do|karo))$/u;
 function deletionRequest(text) {
   const words = text.trim().replace(/\s+/gu, " ")
-    .replace(/^(?:(?:hey )?jiwa|bhai|please|pl[sz])[, ]+/u, "")
+    .replace(/^(?:(?:hey )?zara|bhai|please|pl[sz])[, ]+/u, "")
     .replace(/[.!।]+$/u, "").replace(/ (?:please|yaar)$/u, "");
   return words.split(/\s*,\s*/u).every((part) =>
     englishDelete.test(part) || hindiDelete.test(part) || emptyTrash.test(part),

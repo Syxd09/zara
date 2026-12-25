@@ -342,7 +342,7 @@ function correctedLaunch(input, language, platform = process.platform) {
     : input;
 }
 function declinedAction(input) {
-  const words = spoken(input).replace(/^(?:jiwa|bhai|please)[, ]+/, "");
+  const words = spoken(input).replace(/^(?:zara|bhai|please)[, ]+/, "");
   if (/^(?:type|likho|लिखो|write|dictate)\s/i.test(words)) return false;
   // Inspect the whole request before splitting. Quoted dictation is data.
   const clauses = words.split(

@@ -4,13 +4,13 @@ const looks = {
   voice: ["listen", "Listening"],
   heard: ["listen", "Heard"],
   missed: ["warn", "Didn’t catch that"],
-  wake: ["listen", "Hey Jiwa"],
+  wake: ["listen", "Hey Zara"],
   step: ["work", "Working"],
   busy: ["work", "Working"],
   done: ["done", "Done"],
-  reply: ["done", "Jiwa"],
+  reply: ["done", "Zara"],
   review: ["warn", "Needs you"],
-  notice: ["warn", "Jiwa"],
+  notice: ["warn", "Zara"],
   note: ["warn", "Check result"],
   paused: ["warn", "Paused"],
   error: ["error", "Something went wrong"],
@@ -18,7 +18,7 @@ const looks = {
 window.readPulse((event) => {
   const card = $("card");
   if (!event) return card.classList.remove("shown");
-  const [tone, title] = looks[event.kind] || ["", "Jiwa"];
+  const [tone, title] = looks[event.kind] || ["", "Zara"];
   card.className = tone;
   $("title").textContent = title;
   $("event").textContent = event.text || "";

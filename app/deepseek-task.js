@@ -317,7 +317,7 @@ class DeepSeekTask {
       if (result?.blocked)
         return { note: result.message || incomplete };
       if (typeof result === "string" &&
-          /Jiwa (?:blocked this step|did not type this)/i.test(result))
+          /(?:Zara|Jiwa) (?:blocked this step|did not type this)/i.test(result))
         return { note: incomplete };
       if (client.unconfirmed?.() || blocked.test(result))
         return { note: incomplete };

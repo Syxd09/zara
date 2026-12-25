@@ -48,7 +48,7 @@ function parseNavigation(text) {
   const words = tokens.map((m) => romanize(m[0]).toLowerCase());
   let i = 0;
   const consume = (re) => (re.test(words[i] || "") ? (++i, true) : false);
-  while (consume(/^(?:jiwa|bhai|please|zara|um|uh)$/)) {}
+  while (consume(/^(?:zara|bhai|please|um|uh)$/)) {}
   const steps = [];
   while (i < words.length && steps.length < 4) {
     if (steps.length) {

@@ -99,7 +99,7 @@ function blocked(lasting, why) {
     ),
     {
       blocked: lasting,
-      recover: `Jiwa blocked this step and nothing was done: it would ${verb}, and the user ${refused ? "said not to" : "did not ask to"} in this request. Do not try to ${verb} another way for this request, and skip any remaining step that would. Tell the user in one short line, in their language, that you did not ${verb} yet, and that they can say so if they want it. This block is only for this request: as soon as the user asks you to ${verb}, do it right away, without asking again.`,
+      recover: `Zara blocked this step and nothing was done: it would ${verb}, and the user ${refused ? "said not to" : "did not ask to"} in this request. Do not try to ${verb} another way for this request, and skip any remaining step that would. Tell the user in one short line, in their language, that you did not ${verb} yet, and that they can say so if they want it. This block is only for this request: as soon as the user asks you to ${verb}, do it right away, without asking again.`,
     },
   );
 }

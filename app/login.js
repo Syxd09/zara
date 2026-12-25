@@ -150,7 +150,7 @@ class Login {
           [
             "[Desktop Entry]",
             "Type=Application",
-            "Name=Opensky",
+            "Name=Zara",
             "Comment=Control your desktop by voice or text",
             "Exec=" +
               entryValue(

@@ -13,7 +13,7 @@ function phrase(text) {
 // These match whole utterances only. No subjects, instructions or names can
 // be added by a second utterance. A correction cancels this proposal.
 function emailRequest(text) {
-  return /^(?:(?:jiwa|please) )?(?:send (?:this |the |that )?(?:email|e-mail|mail)|(?:ye |yeh |is )?(?:email|e-mail|mail) (?:ko )?bhej (?:do|de|dena)|(?:email|mail) bhejo)(?: please)?$/.test(
+  return /^(?:(?:zara|please) )?(?:send (?:this |the |that )?(?:email|e-mail|mail)|(?:ye |yeh |is )?(?:email|e-mail|mail) (?:ko )?bhej (?:do|de|dena)|(?:email|mail) bhejo)(?: please)?$/.test(
     phrase(text),
   );
 }

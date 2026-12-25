@@ -132,7 +132,7 @@ const ownNames = () =>
   [
     process.execPath && path.basename(process.execPath),
     app.getName?.(),
-    "app.jiwa.desktop",
+    "app.zara.desktop",
   ].filter(Boolean);
 let openWindows;
 const desktop = () =>
@@ -2615,7 +2615,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         const file = await taskFiles.save(image, s.text, signal, directory);
         result =
           "Screenshot saved in " +
-          (directory ? "chosen folder" : s.text || "Pictures/Jiwa") +
+          (directory ? "chosen folder" : s.text || "Pictures/Zara") +
           ": " +
           file;
         stepNote(result);
@@ -2722,7 +2722,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         if (token !== epoch) return;
         const file = path.join(
           app.getPath("videos"),
-          "Opensky-" + Date.now() + ".webm",
+          "Zara-" + Date.now() + ".webm",
         );
         await fs.promises.writeFile(file, Buffer.from(data));
         result = localOnly
