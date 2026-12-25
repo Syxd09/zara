@@ -3050,13 +3050,20 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           await delay(35);
           observed = await check();
         }
-        if (
-          home &&
-          (driver.pressing?.() ||
-            observed.x !== last.x ||
-            observed.y !== last.y)
-        )
-          throw Error("Paused · You took control");
+        if (home) {
+          const sameSpot =
+            observed.x === last.x && observed.y === last.y;
+          const samePhysical =
+            sameSpot ||
+            (process.platform === "win32" &&
+              (() => {
+                const a = screen.dipToScreenPoint(observed);
+                const b = screen.dipToScreenPoint(last);
+                return a.x === b.x && a.y === b.y;
+              })());
+          if (driver.pressing?.() || !samePhysical)
+            throw Error("Paused · You took control");
+        }
         if (process.platform === "win32")
           alignWindowsPointer(last, observed, screen, driver.move, mode);
       }
