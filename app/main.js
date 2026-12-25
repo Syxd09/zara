@@ -3500,7 +3500,7 @@ function connect(voiceSession = false) {
       memoryInput = asked = text;
       acted = false;
       if (isWorkflow(text)) return runWorkflow(text, true);
-      const task = desktopRequest(text);
+      const task = spokenDesktop(text);
       if (task) return performDesktop(task);
     },
     // Window titles and recent actions require their own permission.

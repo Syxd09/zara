@@ -25,6 +25,20 @@ test("parses natural Windows rename requests including Hinglish", () => {
   const c = parseRenameCommand("rename D:\\vervix to vervix.com", "win32");
   assert.equal(c.from, "D:\\vervix");
   assert.equal(c.to, "D:\\vervix.com");
+
+  const d = parseRenameCommand(
+    "change the name of the folder vervix to vervix.com in d drive",
+    "win32",
+  );
+  assert.equal(d.from, "D:\\vervix");
+  assert.equal(d.to, "D:\\vervix.com");
+
+  const e = parseRenameCommand(
+    "in d drive rename vervix folder to vervix dot com",
+    "win32",
+  );
+  assert.equal(e.from, "D:\\vervix");
+  assert.equal(e.to, "D:\\vervix.com");
 });
 
 test("rejects unsafe, protected, traversal, and invalid rename targets", () => {

@@ -20,6 +20,11 @@ function cleanName(raw) {
   return String(raw || "")
     .trim()
     .replace(/^["'“”‘’]+|["'“”‘’.,!?।]+$/g, "")
+    .replace(/\s+dot\s+/gi, ".")
+    .replace(/\s+in\s+[a-zA-Z]\s*(?::\\?|drive)\s*$/i, "")
+    .replace(/\s+(?:folder|file|item)$/i, "")
+    .replace(/^(?:of\s+)?(?:the\s+)?(?:a\s+|an\s+)?(?:folder|file|item)(?:\s+(?:name|called|named))*\s+/i, "")
+    .replace(/^(?:name\s+(?:of\s+)?(?:the\s+)?(?:folder|file|item)\s+)/i, "")
     .trim();
 }
 
