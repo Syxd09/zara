@@ -1,0 +1,18 @@
+[
+  "\\b(?:mat|never|nahi|nahin|nhi|don't|dont|not|without|bina)\\b",
+  "\\b(?:actually|instead|sorry|rather|i meant|mera matlab|change recipient|no use)\\b",
+  "\\b(?:and|then|or|but|to|for|the|a|with|first|aur|phir|lekin|par|ko|mein|ke|ka|ki|se)\\s*[,.!?]*$",
+  "\\b(?:hold|wait|ruk|ruko|stop|cancel|pause|ek minute)\\b",
+  "\\b(?:scroll|upar|neeche)\\b",
+  "\\b(?:open|launch|khol|kholo|start)\\b",
+  "\\b(?:draft|write|compose|likh|likho)\\b",
+  "\\b(?:edit|correct|change|update|modify|fix)\\b",
+  "\\b(?:send|forward|bhej|bhejna|bhejo|bhejdo)\\b",
+  "\\b(?:read|show|padh|dikhao)\\b",
+  "\\b(?:delete|remove|discard|trash|hata|mita)\\b",
+  "\\b(?:upload|attach|attachment)\\b",
+  "\\b(?:pay|payment|transfer|paise|money)\\b",
+  "\\b(?:email|mail|message|text)\\b",
+  "\\b(?:file|pdf|docx|txt)\\b",
+  "\\b(?:play|music|song)\\b"
+]

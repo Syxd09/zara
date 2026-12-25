@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@huggingface/tokenizers": "0.3.0",
+    "onnxruntime-node": "1.22.0"
+  }
+}
