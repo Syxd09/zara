@@ -1529,9 +1529,9 @@ async function grab(kind, arg) {
         })
         .toDataURL();
     }
-    if (Math.max(width, height) > 1440)
-      img = img.resize(width >= height ? { width: 1440 } : { height: 1440 });
-    return "data:image/jpeg;base64," + img.toJPEG(78).toString("base64");
+    if (Math.max(width, height) > 1920)
+      img = img.resize(width >= height ? { width: 1920 } : { height: 1920 });
+    return "data:image/jpeg;base64," + img.toJPEG(85).toString("base64");
   }
   return new Promise((resolve, reject) => {
     const id = ++requestId;

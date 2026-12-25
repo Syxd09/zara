@@ -577,7 +577,7 @@ async function media(kind, arg, fresh = false) {
   const { videoWidth: w, videoHeight: h } = video;
   const c = kind === "crop" ? document.createElement("canvas") : frameCanvas;
   const r = kind === "crop" ? arg : { x: 0, y: 0, w: 1000, h: 1000 };
-  const scale = kind === "crop" ? 1 : Math.min(1, 1440 / Math.max(w, h));
+  const scale = kind === "crop" ? 1 : Math.min(1, 1920 / Math.max(w, h));
   const width = Math.max(1, Math.round(((w * r.w) / 1000) * scale));
   const height = Math.max(1, Math.round(((h * r.h) / 1000) * scale));
   if (c.width !== width) c.width = width;
@@ -593,7 +593,7 @@ async function media(kind, arg, fresh = false) {
     c.width,
     c.height,
   );
-  return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.78);
+  return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.85);
 }
 function record(seconds) {
   const started = performance.now();
