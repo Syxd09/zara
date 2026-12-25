@@ -127,7 +127,7 @@ const {
 const { checkOpened, knownWindow, matchesApp } = require("./open-check");
 const { Desktop } = require("./desktop-state");
 const { Journal } = require("./journal");
-// Jiwa's own windows are never in the list.
+// Zara's own windows are never in the list.
 const ownNames = () =>
   [
     process.execPath && path.basename(process.execPath),
@@ -218,7 +218,7 @@ const {
 const { language, translate } = require("./i18n");
 let locale = "en";
 const tr = (text, values) =>
-  translate(locale, text, values).replaceAll("Opensky", "Jiwa");
+  translate(locale, text, values).replaceAll("Zara", "Zara");
 const jiwa = require("./jiwa");
 let hub;
 let visibility;
@@ -283,7 +283,7 @@ const shortcuts = new LocalCommands();
 const compositor = Boolean(driver.hypr || driver.gnome);
 if (compositor) app.commandLine.appendSwitch("ozone-platform", "x11");
 // Electron selects Wayland or X11 before running this file. Let the GNOME
-// relaunch pass the original environment to Opensky itself, once.
+// relaunch pass the original environment to Zara itself, once.
 const relaunch =
   driver.gnome &&
   !process.argv.includes("--stop") &&
@@ -304,7 +304,7 @@ let bar,
   shadow,
   voice = false,
   awaitingMic = false,
-  // When the microphone was muted, or 0. Muted, nothing said leaves Jiwa.
+  // When the microphone was muted, or 0. Muted, nothing said leaves Zara.
   muted = 0,
   busy = false,
   epoch = 0,
@@ -329,7 +329,7 @@ function packagedWhisper() {
   if (linux || process.env.OPENSKY_WHISPER_PORT) return;
   const server = new WhisperServer(packagedPrograms("whisper"));
   server.incomplete = !server.available();
-  // Jiwa's small installers intentionally omit the optional voice pack.
+  // Zara's small installers intentionally omit the optional voice pack.
   // Keep a damaged pack isolated from external services, but never advertise
   // it as ready. Preserve an explicit local-only choice even when unavailable.
   if (server.incomplete) {
@@ -376,7 +376,7 @@ const ui = (name, data) => {
               "Action unconfirmed · Check the floating bar",
           reply: "Response received",
           notice: island?.available
-            ? "Check Jiwa at the top of the screen"
+            ? "Check Zara at the top of the screen"
             : "Check the floating bar",
           missed: "Try again",
           paused: "Paused for review",
@@ -398,7 +398,7 @@ const status = (text) => {
   doingNow = text;
   ui("status", text);
 };
-// One tap on Space mutes Jiwa while it listens, and another unmutes it. The
+// One tap on Space mutes Zara while it listens, and another unmutes it. The
 // microphone stays open, so unmuting is instant, but what it hears goes
 // nowhere: not to the AI, the question's answer or the island's voice.
 function setMuted(on) {
@@ -413,8 +413,8 @@ function setMuted(on) {
   ui("muted", on);
   haptic();
 }
-// Jiwa's own key presses reach the same keyboard state as the person's. A
-// Space that Jiwa sends (to pause a video, say) mustn't mute or stop it.
+// Zara's own key presses reach the same keyboard state as the person's. A
+// Space that Zara sends (to pause a video, say) mustn't mute or stop it.
 let ownKeysUntil = 0;
 async function ownKeys(send) {
   ownKeysUntil = Infinity;
@@ -430,7 +430,7 @@ function stepNote(text) {
   hub?.notify("step", text);
   island?.ui("status", text);
 }
-// On a MacBook with a notch Jiwa listens and works from the island, and the
+// On a MacBook with a notch Zara listens and works from the island, and the
 // floating bar opens only when asked for by name: its shortcut or Floating
 // controls. Other Macs and Windows keep the bar.
 function islandReady() {
@@ -444,7 +444,7 @@ function islandListens() {
 function stepAside() {
   if (!bar.isDestroyed() && bar.isVisible() && !bar.isFocused()) bar.hide();
 }
-// The app in front keeps the keyboard while Jiwa listens from the island.
+// The app in front keeps the keyboard while Zara listens from the island.
 function listenOnIsland() {
   stepAside();
   previous = driver.active?.();
@@ -547,7 +547,7 @@ const guard = new Guard({
     const spoken = voice && (offline || await canHearAnswer(proposal.signal));
     const display = shared();
     // With a notch the question drops from the island, unless the bar is up,
-    // or was put aside for a picture and comes back for the question, or Jiwa
+    // or was put aside for a picture and comes back for the question, or Zara
     // works on another display.
     const notch =
       island?.available &&
@@ -604,7 +604,7 @@ const guard = new Guard({
 // debugging. The kind of step, the key, who called it lasting (the app or
 // the model) and the decision: never names, addresses or typed words.
 // Local debugging of what the model asked for and how it went. Action names,
-// keys and Jiwa's own messages only: typed text is counted, never shown, and
+// keys and Zara's own messages only: typed text is counted, never shown, and
 // addresses and numbers in messages are masked.
 const masked = (text) =>
   String(text ?? "")
@@ -630,7 +630,7 @@ guard.log = (step, lasting, decision, by = {}) => {
     `[guard] ${step.action}${key} ${lasting}${who ? " (" + who + ")" : ""}: ${decision}`,
   );
 };
-// Jiwa is hands-free unless someone chose to review actions in Settings.
+// Zara is hands-free unless someone chose to review actions in Settings.
 function reviewMode() {
   return config.reviewMode || "never";
 }
@@ -748,8 +748,8 @@ updates.downloaded = () => metrics.send("update_downloaded");
 updates.announce = (version) => {
   if (!Notification.isSupported()) return;
   const notice = new Notification({
-    title: "Jiwa " + version + " is available",
-    body: "Open Jiwa to review the update.",
+    title: "Zara " + version + " is available",
+    body: "Open Zara to review the update.",
   });
   notice.on("click", () => hub?.show());
   notice.show();
@@ -764,7 +764,7 @@ function tellAboutUpdates() {
   if (waylandOnly || !config.onboarded || setup?.active) return;
   if (!updates.shouldTell(config.automaticUpdates)) return;
   ui("offer", {
-    title: tr("Opensky checks for updates"),
+    title: tr("Zara checks for updates"),
     text: tr(
       "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.",
     ),
@@ -879,7 +879,7 @@ function refreshSettings() {
   ui("prefs", data);
   setup?.send("prefs", data);
 }
-// Handlers answer only Opensky's own bar and setup window, never a frame
+// Handlers answer only Zara's own bar and setup window, never a frame
 // inside them.
 const ours = (event) =>
   setup?.owns(event) ||
@@ -905,11 +905,11 @@ handle("startAtLogin", (enabled) => {
 handle("openLink", (address) => {
   const url = URL.parse(address);
   if (url?.protocol !== "https:" || url.username || url.password)
-    throw Error("Opensky only opens secure web addresses.");
+    throw Error("Zara only opens secure web addresses.");
   return shell.openExternal(url.href);
 });
 handle("openSetup", (step) => setup.open(step));
-// Setup reports where it is. Once somebody reaches the practice, Opensky is
+// Setup reports where it is. Once somebody reaches the practice, Zara is
 // ready to use, so closing the window there doesn't start it over next time.
 const onboard = (next) => ({
   ...next,
@@ -966,7 +966,7 @@ handle("connector", async () => {
         {
           space: "There isn’t enough free space for the ChatGPT connector.",
           changed:
-            "The ChatGPT connector didn’t arrive intact, so Opensky threw it away. Try again.",
+            "The ChatGPT connector didn’t arrive intact, so Zara threw it away. Try again.",
         }[error.kind] ||
           "The ChatGPT connector couldn’t be downloaded. Check your internet connection.",
       );
@@ -1018,7 +1018,7 @@ handle("connect", async (choice) => {
     await checkKey(connection, model, secret).catch((error) => {
       throw error.text ? Error(tr(error.text, error.values)) : error;
     });
-  // Speech stays here whenever Opensky brings its own speech server.
+  // Speech stays here whenever Zara brings its own speech server.
   next.routerAudio =
     connection === "openrouter" &&
     !whisper &&
@@ -1037,7 +1037,7 @@ handle("connect", async (choice) => {
   // “Never ask” was a choice for the AI they had. Say that it ended.
   if (next.reviewMode !== before)
     end("notice", {
-      title: tr("Opensky asks again"),
+      title: tr("Zara asks again"),
       text: tr(
         "You switched AI, so it checks with you before anything that matters.",
       ),
@@ -1151,7 +1151,7 @@ handle("testAccess", async () => {
   if (driver.gnome) await testSharing();
   const frame = await media("frame");
   const image = nativeImage.createFromDataURL(frame);
-  if (image.isEmpty()) throw Error("Opensky couldn’t see the screen.");
+  if (image.isEmpty()) throw Error("Zara couldn’t see the screen.");
   if (!busy && !voice) ui("release");
   const state = permissionState();
   if (config.voice !== false && !hearsDirectly() && !linux)
@@ -1351,21 +1351,21 @@ function stop(message = "") {
   voice = busy = false;
   awaitingMic = false;
   muted = 0;
-  // The dashboard plays the closing chime and listens for Hey Jiwa again.
+  // The dashboard plays the closing chime and listens for Hey Zara again.
   if (listened) {
     hub?.notify("ended", "Voice session ended");
     haptic();
   }
   visibility?.restore();
-  presence?.setToolTip("Jiwa");
+  presence?.setToolTip("Zara");
   globalShortcut.unregister("Escape");
   ui("reset");
   if (message) problem(message);
 }
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? tr("Opensky · Sharing screen and microphone")
-    : tr("Opensky · Listening");
+    ? tr("Zara · Sharing screen and microphone")
+    : tr("Zara · Listening");
 }
 function finish(message, kind = "done") {
   choice.finish();
@@ -1392,7 +1392,7 @@ function finish(message, kind = "done") {
   memoryInput = "";
   guard.reset(numbers.active || !!choice.task);
   visibility?.restore();
-  presence?.setToolTip(voice ? listeningTip() : "Jiwa");
+  presence?.setToolTip(voice ? listeningTip() : "Zara");
   disarm();
   busy = false;
   end(kind, message);
@@ -2604,7 +2604,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         let directory;
         if (s.text === "choose") {
           const picked = await dialog.showOpenDialog({
-            title: "Where should Jiwa save the screenshot?",
+            title: "Where should Zara save the screenshot?",
             properties: ["openDirectory", "createDirectory"],
           });
           if (picked.canceled || !picked.filePaths[0])
@@ -2630,7 +2630,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           s.text,
           async () => {
             const picked = await dialog.showOpenDialog({
-              title: "Choose a file for Jiwa",
+              title: "Choose a file for Zara",
               properties: ["openFile"],
             });
             return picked.canceled ? null : picked.filePaths[0];
@@ -2668,7 +2668,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         {
           const { response } = await dialog.showMessageBox({
             type: "question",
-            title: "Jiwa",
+            title: "Zara",
             message: "Attach this file to the current browser page?",
             detail:
               file +
@@ -2752,7 +2752,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           if (!localOnly)
             result = [
               result,
-              `${s.text} was already open, so Jiwa switched to it instead of opening another.`,
+              `${s.text} was already open, so Zara switched to it instead of opening another.`,
             ]
               .filter(Boolean)
               .join(" ");
@@ -3317,7 +3317,7 @@ async function recoverChange(
   if (localOnly || token !== epoch || guard.signal.aborted) return null;
   const handsFree = reviewMode() === "never";
   const skipped = remaining ? " Remaining actions were skipped." : "";
-  // Jiwa stopped something the request didn't ask for. In every mode the
+  // Zara stopped something the request didn't ask for. In every mode the
   // person sees one line and the model hears why, so it doesn't try again.
   if (error?.blocked) {
     stepNote(error.message);
@@ -3424,7 +3424,7 @@ function connect(voiceSession = false) {
     if (process.platform === "win32") refreshApplications();
     if (tabReader && browserName(frontApp()?.id)) tabReader.prepare();
     if (!reviewing() && visibility.park()) {
-      presence?.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
+      presence?.setToolTip(voice ? listeningTip() : tr("Zara · Working"));
       settled = delay(55);
     }
   }
@@ -3455,7 +3455,7 @@ function connect(voiceSession = false) {
       languageInstructions(config.language),
       !linux &&
         Client === Gemini &&
-        "For short spoken requests to open a new tab, scroll, control a video, hover on a named button, minimize windows, arrange apps or websites, swap sides or undo a layout, call desktop once with a wait step. Jiwa resolves supported commands locally from the final transcript. A hover only moves the pointer. Never turn it into a click. For multi-step work check one result before acting on the next. Do not announce success before the desktop result. If the result is uncertain, say so and never repeat an uncertain click.",
+        "For short spoken requests to open a new tab, scroll, control a video, hover on a named button, minimize windows, arrange apps or websites, swap sides or undo a layout, call desktop once with a wait step. Zara resolves supported commands locally from the final transcript. A hover only moves the pointer. Never turn it into a click. For multi-step work check one result before acting on the next. Do not announce success before the desktop result. If the result is uncertain, say so and never repeat an uncertain click.",
       reviewMode() === "never" && handsFree,
       config.preferences,
     ]
@@ -3746,7 +3746,7 @@ ipcMain.on("audio", (event, bytes) => {
   }
   if (muted) {
     // A second of silence lets the AI end a turn cut off mid-word. After
-    // that nothing is sent until Jiwa is unmuted.
+    // that nothing is sent until Zara is unmuted.
     if (!reviewing() && performance.now() - muted < 1000)
       live?.audio(new Uint8Array(bytes?.byteLength || 0));
     return;
@@ -3803,7 +3803,7 @@ async function startListening(requested, automatic) {
   }
   if (!hearsDirectly() && !whisperLanguage(config.language))
     throw Error(
-      "Opensky can’t turn this language into text on this computer yet. Type instead, or choose another language.",
+      "Zara can’t turn this language into text on this computer yet. Type instead, or choose another language.",
     );
   if (mac)
     await requestMicrophone(systemPreferences, null).catch((error) => {
@@ -3977,7 +3977,7 @@ async function waylandCommand(event, input) {
       else mark(step);
     } else {
       if (previous?.error) throw previous.error;
-      if (!previous) throw Error("Focus a window before opening Opensky.");
+      if (!previous) throw Error("Focus a window before opening Zara.");
       await wayland.send(step, previous, guard.signal, () => {
         if (!bar.isFocused() || !previous)
           throw Error("Paused · The target changed. Ask again.");
@@ -4466,7 +4466,7 @@ else
       notify: (body) => {
         const { Notification } = require("electron");
         if (Notification.isSupported())
-          new Notification({ title: "Jiwa", body }).show();
+          new Notification({ title: "Zara", body }).show();
       },
     });
     memory.init(
@@ -4595,7 +4595,7 @@ else
           if (!bar.isDestroyed()) bar.hide();
           island.hide();
         },
-        // A click on the island opens Jiwa itself, not the bar.
+        // A click on the island opens Zara itself, not the bar.
         open: () => (hub ? hub.show() : show()),
         tr,
       });
@@ -4604,7 +4604,7 @@ else
       bar.on("show", () => island.render());
       bar.on("hide", () => island.render());
     }
-    // Two quick taps on Space turn Jiwa on, and off again. One tap on its
+    // Two quick taps on Space turn Zara on, and off again. One tap on its
     // own mutes or unmutes it while it listens.
     function updateSpaceWatch() {
       stopSpaceWatch?.();
@@ -4661,7 +4661,7 @@ else
       state: presenceState,
       choose,
       open: () => {
-        // In tray-only mode there is no taskbar button to restore Jiwa.
+        // In tray-only mode there is no taskbar button to restore Zara.
         if (process.platform === "win32" && config.show === "bar" && hub)
           return hub.show();
         return show();
@@ -4675,7 +4675,7 @@ else
     app.on("activate", (_, visible) => {
       if (setup?.active) return visible ? undefined : setup.returnToWindow();
       if (startedAtLogin && !barReady) return;
-      // With a notch, the Dock opens Jiwa itself; the bar waits to be asked.
+      // With a notch, the Dock opens Zara itself; the bar waits to be asked.
       if (islandReady() && hub) return hub.show();
       open();
     });
@@ -4777,7 +4777,7 @@ else
             if (op === "chooseFile") {
               taskFiles.current = null;
               const selection = await dialog.showOpenDialog(win, {
-                title: "Choose a file for Jiwa",
+                title: "Choose a file for Zara",
                 properties: ["openFile"],
               });
               if (!selection.canceled && !busy && !voice)
@@ -4921,7 +4921,7 @@ else
         return setup.open(config.setupStep || "welcome");
       if (process.argv.includes("--settings") && !waylandOnly)
         return choose("settings");
-      // With a notch Jiwa waits at the notch for double Space; the dashboard
+      // With a notch Zara waits at the notch for double Space; the dashboard
       // has opened, and the bar waits to be asked for.
       if (!islandReady()) visibility.showOnReady(show, voice);
     });

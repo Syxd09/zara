@@ -70,7 +70,7 @@ function start(adapter) {
     const t = fs.readFileSync(themePath, "utf8");
     if (themes.includes(t)) nativeTheme.themeSource = t;
   } catch {}
-  // A soft chime tells the person Jiwa heard them, like a smart speaker.
+  // A soft chime tells the person Zara heard them, like a smart speaker.
   const soundPath = path.join(app.getPath("userData"), "jiwa-sound.txt");
   let sound = true;
   try {
@@ -78,7 +78,7 @@ function start(adapter) {
   } catch {}
   let listener,
     wakeState = "off",
-    // "live" or "local" while the person wants Hey Jiwa. An AI voice session
+    // "live" or "local" while the person wants Hey Zara. An AI voice session
     // pauses the listener; it comes back when that session ends.
     wakeMode = null,
     idle,
@@ -88,7 +88,7 @@ function start(adapter) {
     theme: nativeTheme.themeSource,
     wake: wakeState,
     sound,
-    // Hey Jiwa, dictation and spoken replies use Windows speech.
+    // Hey Zara, dictation and spoken replies use Windows speech.
     windows,
     lab: windows && fs.existsSync(labPython),
   });
@@ -96,7 +96,7 @@ function start(adapter) {
   function chime(kind = "on") {
     if (!sound || pulse.isDestroyed()) return;
     const now = Date.now();
-    // Hey Jiwa followed by the voice session starting is one moment, one sound.
+    // Hey Zara followed by the voice session starting is one moment, one sound.
     if (kind === "on" && now - chimed < 1500) return;
     chimed = now;
     pulse.webContents.send("jiwa:chime", kind);
@@ -145,7 +145,7 @@ function start(adapter) {
           wakeState = cloud ? "armed" : "standby";
           notify(
             "wake",
-            cloud ? "Say Hey Jiwa to start AI voice" : "Say Hey Jiwa to wake",
+            cloud ? "Say Hey Zara to start AI voice" : "Say Hey Zara to wake",
           );
         };
         if (line === "READY") {
@@ -254,7 +254,7 @@ function start(adapter) {
     skipTaskbar: !!adapter.trayOnly,
     backgroundColor: "#090c16",
     autoHideMenuBar: true,
-    title: "Jiwa",
+    title: "Zara",
     icon: path.join(__dirname, "../assets/jiwa.png"),
     webPreferences: {
       preload: path.join(__dirname, "jiwa-preload.js"),
@@ -329,7 +329,7 @@ function start(adapter) {
     if (kind === "mute" || kind === "unmute") chime(kind);
     if (kind === "ended") {
       chime("off");
-      // Hands-free: listen for Hey Jiwa again once the AI voice session ends.
+      // Hands-free: listen for Hey Zara again once the AI voice session ends.
       if (wakeMode && !listener && !w.isDestroyed())
         setTimeout(() => {
           if (
@@ -580,7 +580,7 @@ function start(adapter) {
       return;
     }
     if (op === "studio") {
-      if (!w.isFocused()) return "Bring Jiwa to the front to manage tasks.";
+      if (!w.isFocused()) return "Bring Zara to the front to manage tasks.";
       try {
         await adapter.studio(data);
         return state();

@@ -1067,7 +1067,7 @@ class Gemini {
         this.deadline(turn);
         for (const message of this.wire.text(
           missingDesktop
-            ? "No action was sent. Call desktop once with a wait step for Jiwa to run the local request."
+            ? "No action was sent. Call desktop once with a wait step for Zara to run the local request."
             : missingWindow
               ? "No window action was sent. Call desktop once with the requested window step or ask a short question if blocked. Requested step: " +
                 JSON.stringify(turn.builtin)

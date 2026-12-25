@@ -59,8 +59,8 @@ function question(
   const pressing = () =>
     tr(
       where
-        ? "Opensky will press {keys} in {app}."
-        : "Opensky will press {keys}.",
+        ? "Zara will press {keys} in {app}."
+        : "Zara will press {keys}.",
       {
         keys: keyNames(step.text, platform),
         app: where,
@@ -69,8 +69,8 @@ function question(
   const clicking = () =>
     tr(
       where
-        ? "Opensky will click “{name}” in {app}."
-        : "Opensky will click “{name}”.",
+        ? "Zara will click “{name}” in {app}."
+        : "Zara will click “{name}”.",
       { name, app: where },
     );
   // What the click, key or text does, in the plainest terms we have.
@@ -79,22 +79,22 @@ function question(
     if (action === "press") return pressing();
     if (name) return clicking();
     return tr(
-      "Opensky can’t read what this button does. Check the picture first.",
+      "Zara can’t read what this button does. Check the picture first.",
     );
   };
   if (action === "close_tab") {
     title = "Close browser tabs (" + step.text + ")?";
-    details = "Check for unsaved work. Jiwa will click the tab close button.";
+    details = "Check for unsaved work. Zara will click the tab close button.";
   } else if (action === "close_window") {
     title = "Close the " + step.text + " window?";
-    details = "Check for unsaved work. Jiwa will not force quit.";
+    details = "Check for unsaved work. Zara will not force quit.";
   } else if (action === "save_screenshot") {
     title = "Save a screenshot?";
     details =
       "Save the primary screen as a PNG in " +
       (step.text === "choose"
         ? "a folder you choose"
-        : step.text || "Pictures / Jiwa") +
+        : step.text || "Pictures / Zara") +
       ".";
   } else if (kind === "pay") {
     title = tr("Pay for this?");

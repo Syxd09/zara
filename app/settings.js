@@ -149,10 +149,10 @@ const pages = {
       ),
       prefs.platform !== "linux" &&
         row(
-          tr("Show Opensky in"),
+          tr("Show Zara in"),
           "",
           segments(
-            tr("Show Opensky in"),
+            tr("Show Zara in"),
             [
               ["bar", tr(places[0])],
               ["dock", tr(places[1])],
@@ -316,7 +316,7 @@ const pages = {
       section("language", tr("Language"), languageName(prefs.language)),
       prefs.voice &&
         toggles(
-          tr("Start listening when Opensky opens"),
+          tr("Start listening when Zara opens"),
           prefs.hears === "ai" &&
             tr(
               "Your voice and screen go to {service} until you stop. This can cost money.",
@@ -408,7 +408,7 @@ const pages = {
             value: "never",
             title: tr("Hands-free"),
             detail: tr(
-              "Routine steps run without asking. Jiwa asks before it sends, pays, deletes or uploads, and never does those unless you asked.",
+              "Routine steps run without asking. Zara asks before it sends, pays, deletes or uploads, and never does those unless you asked.",
             ),
           },
         ],
@@ -449,13 +449,13 @@ const pages = {
       return [
         tip(
           tr(
-            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Opensky.",
+            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Zara.",
           ),
         ),
       ];
     return [
       caps(prefs.shortcutKeys),
-      tip(tr("Opens and hides Opensky from any app.")),
+      tip(tr("Opens and hides Zara from any app.")),
       two(btn("sec", tr("Change"), () => recordShortcut())),
     ];
   },
@@ -469,7 +469,7 @@ const pages = {
       section(
         "instructions",
         tr("Instructions"),
-        tr("How Opensky should work with you"),
+        tr("How Zara should work with you"),
       ),
       row(
         tr("Pause when I move the mouse"),
@@ -559,7 +559,7 @@ const pages = {
   },
   updates() {
     return [
-      row("Jiwa " + prefs.version, "Beta", ""),
+      row("Zara " + prefs.version, "Beta", ""),
       tip("Updates are manual in this beta."),
     ];
   },

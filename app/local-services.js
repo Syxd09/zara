@@ -11,7 +11,7 @@ function endpoint(name, env = process.env) {
     throw Error("Invalid local port for " + name + ".");
   return "http://127.0.0.1:" + port;
 }
-// The speech server packaged with Opensky. Without it, people run their own.
+// The speech server packaged with Zara. Without it, people run their own.
 let packaged = null;
 function usePackagedWhisper(server) {
   packaged = server;
@@ -100,11 +100,11 @@ async function ready(name, request = fetch, signal) {
     // Never look for another speech server when this installation is damaged.
     if (packaged.incomplete)
       throw new WhisperUnavailable(
-        "Local Whisper is unavailable in this Jiwa installation. You can type, or choose direct ChatGPT audio in Voice if your model supports it.",
+        "Local Whisper is unavailable in this Zara installation. You can type, or choose direct ChatGPT audio in Voice if your model supports it.",
       );
     const url = await packaged.start().catch(() => {
       throw new WhisperUnavailable(
-        "Voice couldn’t start. Try again, or reopen Opensky. You can still type.",
+        "Voice couldn’t start. Try again, or reopen Zara. You can still type.",
       );
     });
     signal?.throwIfAborted();

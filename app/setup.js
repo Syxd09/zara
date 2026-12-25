@@ -190,10 +190,10 @@ const screens = {
       copy(
         tr("Your computer, by voice"),
         tr(
-          "Say what you want, or type it. Opensky sees your screen and does the clicking.",
+          "Say what you want, or type it. Zara sees your screen and does the clicking.",
         ),
       ),
-      foot(primary(tr("Set up Opensky"), after)),
+      foot(primary(tr("Set up Zara"), after)),
     );
     demo(text, canvas, mark, stop);
   },
@@ -230,12 +230,12 @@ const screens = {
             tr("The microphone is off"),
             tr(
               mac()
-                ? "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky takes you straight to it."
-                : "Windows keeps the switch in Settings. Opensky takes you straight to it.",
+                ? "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Zara takes you straight to it."
+                : "Windows keeps the switch in Settings. Zara takes you straight to it.",
             ),
           )
         : copy(
-            tr("Let Opensky hear you"),
+            tr("Let Zara hear you"),
             tr(
               mac()
                 ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac."
@@ -392,7 +392,7 @@ const screens = {
     show(
       copy(
         tr("Connecting ChatGPT"),
-        tr("Opensky handles each of these for you."),
+        tr("Zara handles each of these for you."),
         true,
       ),
       h(".card.in.d2", null, add, progress, sign, pick),
@@ -433,7 +433,7 @@ const screens = {
       pick.state("ok", modelName(best.id));
       view.querySelector("h1").textContent = tr("ChatGPT is connected");
       $("sub").textContent = tr(
-        "Opensky picked {model}. You can change it in Settings.",
+        "Zara picked {model}. You can change it in Settings.",
         { model: modelName(best.id) },
       );
       next.disabled = false;
@@ -523,7 +523,7 @@ const screens = {
         );
         if (!state.supported) {
           $("sub").textContent = tr(
-            "This needs the Opensky app for macOS or Windows. Connect Ollama or another server instead.",
+            "This needs the Zara app for macOS or Windows. Connect Ollama or another server instead.",
           );
           next.textContent = tr("Choose another way");
           next.onclick = () => go("ai");
@@ -652,7 +652,7 @@ const screens = {
               )
             : service
               ? tr(
-                  "Encrypted on {computer}. Only ever sent to {service}, never to Opensky.",
+                  "Encrypted on {computer}. Only ever sent to {service}, never to Zara.",
                   { computer: here(), service: service.name },
                 )
               : tr(
@@ -702,7 +702,7 @@ const screens = {
         null,
         known.unknown
           ? tr(
-              "Opensky doesn’t recognize this key. Choose the service it’s from.",
+              "Zara doesn’t recognize this key. Choose the service it’s from.",
             )
           : tr("Works with keys from these. Choose yours, then paste its key."),
         h(
@@ -739,7 +739,7 @@ const screens = {
       copy(
         tr("Paste your API key"),
         tr(
-          "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.",
+          "Zara works out who it’s from and suggests a model. You’ll find more in Settings.",
         ),
         true,
       ),
@@ -949,7 +949,7 @@ const screens = {
     const heading = all
       ? [
           "You’re in control",
-          "Say or press Stop at any time to end what Opensky is doing.",
+          "Say or press Stop at any time to end what Zara is doing.",
         ]
       : trouble === "later"
         ? [
@@ -957,9 +957,9 @@ const screens = {
             "You can turn it on now, or carry on and do it later.",
           ]
         : [
-            "Let Opensky help on screen",
+            "Let Zara help on screen",
             mac()
-              ? "macOS asks you to allow two things. Drag Opensky into each list and you’re done."
+              ? "macOS asks you to allow two things. Drag Zara into each list and you’re done."
               : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.",
           ];
     show(
@@ -972,14 +972,14 @@ const screens = {
           tr("Click and type"),
           tr("Only when you ask for something"),
           input,
-          tr("Off. Opensky can explain and point, but can’t click."),
+          tr("Off. Zara can explain and point, but can’t click."),
         ),
         row(
           "scr",
           tr("See your screen"),
           tr("To find the right button, and to check its work"),
           screen,
-          tr("Off. Opensky can’t find things on your screen."),
+          tr("Off. Zara can’t find things on your screen."),
         ),
       ),
       all
@@ -1089,7 +1089,7 @@ const screens = {
         keys.length > 0 && on(keys.join(mac() ? " " : " + ")),
       ),
       copy(
-        tr("Opensky is ready"),
+        tr("Zara is ready"),
         keys.length
           ? tr(
               mac()
@@ -1101,7 +1101,7 @@ const screens = {
       ),
       foot(
         prefs.startAtLoginAvailable && toggle,
-        primary(tr("Start using Opensky"), () => sky.invoke("setup", "finish")),
+        primary(tr("Start using Zara"), () => sky.invoke("setup", "finish")),
       ),
     );
   },
@@ -1258,14 +1258,14 @@ const tasks = [
   {
     ask: "How do I make text bigger?",
     text: "Ask how, and it shows you where to click.",
-    done: ["There it is", "Click it yourself, or ask Opensky to do it."],
+    done: ["There it is", "Click it yourself, or ask Zara to do it."],
   },
   {
     ask: "Put my screenshots in a folder",
     text: "Before it moves, sends or buys anything, it checks with you.",
     done: [
       "That’s all it takes",
-      "Opensky always asks before a step like that.",
+      "Zara always asks before a step like that.",
     ],
   },
 ];

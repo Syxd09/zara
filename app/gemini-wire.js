@@ -128,7 +128,7 @@ function router(key, model, preferences) {
     url:
       "wss://openrouter.ai/api/alpha/realtime?model=" +
       encodeURIComponent(model),
-    headers: { Authorization: "Bearer " + key, "X-Title": "Opensky" },
+    headers: { Authorization: "Bearer " + key, "X-Title": "Zara" },
     rate: 24000,
     setup: () => ({
       type: "session.update",

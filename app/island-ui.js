@@ -17,7 +17,7 @@ window.jiwaIsland.onSizes((next) => {
   for (const [name, value] of Object.entries(next))
     document.documentElement.style.setProperty("--" + name, value + "px");
 });
-// The left side holds Jiwa's mark and the word: as wide as the word needs,
+// The left side holds Zara's mark and the word: as wide as the word needs,
 // within the room the window has. The row under the notch wants a bit more.
 function leftWidth(text, tall) {
   const measure = $("measure");

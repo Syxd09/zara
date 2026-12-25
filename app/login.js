@@ -22,7 +22,7 @@ function entryValue(value) {
   return value.replaceAll("\\", "\\\\");
 }
 
-// The autostart entry starts Opensky the same way a launcher would. An
+// The autostart entry starts Zara the same way a launcher would. An
 // AppImage runs from its temporary mount, so prefer the file the user keeps.
 function command(execPath, defaultApp, argv, env) {
   const parts = [env.APPIMAGE || execPath];
@@ -84,7 +84,7 @@ class Login {
       ? { path: this.execPath, args: [LOGIN_FLAG] }
       : undefined;
   }
-  // Only a regular file with our marker belongs to Opensky. Symlinks and other
+  // Only a regular file with our marker belongs to Zara. Symlinks and other
   // people's entries stay untouched, so a custom Exec or an unrelated file is
   // never deleted or overwritten.
   entry() {
@@ -139,7 +139,7 @@ class Login {
       const entry = this.entry();
       if (enabled && entry?.foreign)
         throw Error(
-          "An autostart entry Opensky did not create is in the way. Move or remove " +
+          "An autostart entry Zara did not create is in the way. Move or remove " +
             this.file +
             " to use this setting.",
         );
@@ -174,8 +174,8 @@ class Login {
     if (this.enabled() !== enabled)
       throw Error(
         enabled
-          ? "Opensky could not enable start at login."
-          : "Opensky could not disable start at login.",
+          ? "Zara could not enable start at login."
+          : "Zara could not disable start at login.",
       );
   }
 }
