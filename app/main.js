@@ -4194,6 +4194,21 @@ async function run(input, after) {
     if (!busy) finish("No action taken.", "note");
     return;
   }
+  const renameTask =
+    !isWorkflow(input) &&
+    require("./file-ops").parseRenameCommand(input, process.platform);
+  if (renameTask) {
+    try {
+      const { executeRename } = require("./file-ops");
+      const summary = executeRename(renameTask);
+      rememberAction(summary);
+      if (renameTask.openAfter) shell.openPath(renameTask.dir).catch(() => {});
+      finish(summary, "done");
+    } catch (error) {
+      finish(error.message || "Could not rename that item.", "error");
+    }
+    return;
+  }
   if (after === undefined) {
     if (queueFollowUp(input)) return;
     dropChain();
